@@ -1,2 +1,14 @@
-Will be completed soon.
-For now, see https://github.com/kieler/osgiviz/tree/master/plugins/de.cau.cs.kieler.osgiviz.language.server
+Existing Syntheses for EMF models can be extended to provide a language server for that language with KLighD diagram support.
+The [OSGiViz Language Server](https://github.com/kieler/osgiviz/tree/master/plugins/de.cau.cs.kieler.osgiviz.language.server) will serve as an example project with a working implementation, here I will go into detail on the important parts to adapt that to a different language.
+
+You need to create a new bundle for the language server of your language as in the example with four classes to define your diagram contribution:
+- a [language registration](https://github.com/kieler/osgiviz/blob/master/plugins/de.cau.cs.kieler.osgiviz.language.server/src/de/cau/cs/kieler/osgiviz/language/server/OsgivizLanguageRegistration.xtend) to set up your language on startup of the server. For Xtext languages you can use its language server setup, for other EMF models such as in this example you need to initialize the language's package by instanciating it and put the file extension of the models to be registered with its resource factory, here the `XMIResourceFactoryImpl`,
+- an [LS extension](https://github.com/kieler/osgiviz/blob/master/plugins/de.cau.cs.kieler.osgiviz.language.server/src/de/cau/cs/kieler/osgiviz/language/server/OsgivizRegistrationLanguageServerExtension.xtend) to define your model extension, its readable name and a list of keywords for that language (empty here),
+- an [LS creator](https://github.com/kieler/osgiviz/blob/master/plugins/de.cau.cs.kieler.osgiviz.language.server/src/de/cau/cs/kieler/osgiviz/language/server/OsgivizLsCreator.xtend) registering that LS extension,
+- and a [language server](https://github.com/kieler/osgiviz/blob/master/plugins/de.cau.cs.kieler.osgiviz.language.server/src/de/cau/cs/kieler/osgiviz/language/server/OsgivizLanguageServer.xtend), just referring to the other classes you defined.
+
+This language server can be executed from Eclipse directly with a launch configuration similar to [these ones](https://github.com/kieler/osgiviz/tree/master/plugins/de.cau.cs.kieler.osgiviz.language.server/launch). These are different, depending if you launch KLighD direcly from the sources in your workspace or from direct dependencies. To adapt these, just replace the OSGiViz classpath entries for your model/language.
+
+To launch the LS as a built jar, you would need to adapt the [language server cli](https://github.com/kieler/osgiviz/tree/master/build/de.cau.cs.kieler.osgiviz.language.server.cli) build process. Here we use Maven with a custom jar build, which is currently necessary to build KLighD into a standalone application due to a troublemaker dependency (SWT). This will be changed soon in one of the next KLighD releases to allow a default Maven shade build to work here as well.
+
+This jar can then be used together with the [KLighD CLI](https://github.com/kieler/klighd-vscode/tree/main/applications/klighd-cli) to view the diagrams via the browser.
