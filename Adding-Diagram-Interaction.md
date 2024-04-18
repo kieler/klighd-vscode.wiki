@@ -8,4 +8,4 @@ The diagram container usually communicates with the outside (i.e. the rest of th
 
 These actions are forwarded to the server if they are not handled on the client [in the handle method of the diagram server](https://github.com/kieler/klighd-vscode/blob/6adddaf8bc0b9c244e9ba882d12acf8bc81b9cf1/packages/klighd-core/src/diagram-server.ts#L231) or handled by Sprotty on the client [in the super implementation of handle](https://github.com/eclipse-sprotty/sprotty/blob/0c679d4bdabcf0d9da8d25a8cc9f650a679b54df/packages/sprotty/src/model-source/diagram-server.ts#L90).
 
-A sort guide how the server part of adding diagram interaction could look like can be found [here](https://github.com/kieler/KLighD/wiki/Adding-Diagram-Interaction-(on-the-server)).
+A short guide how the server part of adding diagram interaction could look like can be found [here](https://github.com/kieler/KLighD/wiki/Adding-Diagram-Interaction-(on-the-server)).
