@@ -42,7 +42,7 @@ A typical language server initialization sequence looks like this, where KLighD 
 }
 ```
 
-TODO: during initialization, the server should be able to send if it can do automatic layout in the LSP `capabilities` message, with `false` being the default.
+TODO: during initialization, the server should be able to send if it can do automatic layout in the LSP `capabilities` message, with `false` being the default. We envision that the language server tells the client if it can do layout. If it cannot do layout, the client will activate layout. If it can, the layout will be done on the server.
 
 `ClientDiagramOptions` is a collection of options stored by the client that the server should consider in its diagram generation:
 ```json
