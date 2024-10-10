@@ -397,7 +397,7 @@ TODO: other image formats are possible as well with no bundlePath/imagePath but 
 }
 ```
 
-### `requestDiagramsPiece` action
+### `requestDiagramPiece` action
 If the `incrementalDiagramGenerator` preference is turned on (this currently is a debug option and not fully supported yet), the diagram generation starts incrementally sending diagram pieces.
 The first message in the diagram generation loop are the same as without the incremental strategy.
 After the initial `setModel` or `updateModel` action, that only contains the root node, further messages are requested and sent.
