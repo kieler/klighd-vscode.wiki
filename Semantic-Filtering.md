@@ -23,9 +23,27 @@ Each expression is evaluated either to a boolean or numeric value. An atomic exp
 | Equals | \<expr\> = \<expr\> | numeric/boolean | boolean | 7 |
 | NotEqual | \<expr\> != \<expr\> | numeric/boolean | boolean | 7 |
 
+### Positional quantifiers
+Each filter rule is normally applied to the graph element being filtered.
+Using positional quantifiers it is possible to traverse the graph structure and to apply the filters relative to the node being filtered.
+
+The general syntax is `~quantifier[<any filter>]`.
+#### Available quantifiers
+- `~`: the graph element itself (the self quantifier is the default case and can therefore be omitted)
+- `~parent` or `~p`: the parent of the graph element
+- `~child` or `~c`: any child of the graph element
+- `~children` or `~cs`: all children of the graph element
+- `~sibling` or `~s` any sibling of the graph element (they share a parent)
+- `~siblings` or `~ss` all siblings of the graph element (they share a parent)
+- `~adjacent` or `~a`: any element connected to the current element by an edge (only applicable to nodes)
+- `~adjacents` or `~as`: any element connected to the current element by an edge (only applicable to nodes)
+
+
 ### Valid example expressions
 - `#initial || $regions >= 3` - keeps all elements that have the tag `initial` or have the tag `regions` with a value of 3 or higher.
 - `$children + $importance > $weight` - keeps all elements where the sum of the `children` and `importance` tags is higher than the value of the `weight` tag
+- `~p[#red]` - all elements whose parent has the tag #red
+- `~s[$importance] > ~cs[$importance]` - all elements who have a sibling with a tag value $importance greater than all of their children: 
 
 ### Reserved tags
 Some tags have a pre-defined semantic for certain non-semantic graph-structural information such as the type of graph element, the number of children etc.
@@ -44,17 +62,19 @@ These tags may be overridden, but if there is no custom tag defined then the fol
 ## Code Examples
 ### Parsing rules on the client
 ```ts
-import { parse } from '../../src/filtering/parser'
+import { createSemanticFilter } from '../../src/filtering/util'
+
+const ruleString =
+    '(#active && !#disabled) || (($load + 2 * $scale - 1) / 3 >= 4 && $version != 0 && $version = 2)'
+const filter = createSemanticFilter(ruleString)
 ...
-const ruleString: string = '#someTag && #anotherTag'
-const rule: SemanticFilterRule = parse(ruleString
-const filter: Filter = createFilter(rule)
-...
+... filter(element)
 ```
 
 ### Evaluating rules on the client
 How exactly a feature on the client uses these tags and rules is flexible. In general the rules should be retrieved from the graph and some decision must be made on how to choose a rule based on its name. Then rules can be applied on graph elements, which allows filtering of elements.
 
+**LEGACY API for server-side rules**
 Getting filters from the root
 ```ts
 import { Filter, getFilters } from "../../filtering/semantic-filtering-util";
