@@ -37,6 +37,7 @@ A typical language server initialization sequence looks like this, where KLighD 
     "clientInfo": { "name": "webview" },
     "capabilities": {},
     "initializationOptions": {
+      "clientColorPreferences": ClientColorPreferences,
       "clientDiagramOptions": ClientDiagramOptions
     }
   }
@@ -44,6 +45,21 @@ A typical language server initialization sequence looks like this, where KLighD 
 ```
 
 TODO: during initialization, the server should be able to send if it can do automatic layout in the LSP `capabilities` message, with `false` being the default. We envision that the language server tells the client if it can do layout. If it cannot do layout, the client will activate layout. If it can, the layout will be done on the server.
+
+`ClientColorPreferences` contains style preferences about the current color theme of the client.
+These colors can be used during diagram synthesis to generate diagrams styled according to the client color theme.
+The following is an example of the default dark color theme that the VS Code extension of KLighD will send during initialization.
+The possible theme kinds are:
+0 for light, 1 for dark, 2 for high contrast light, 3 for high contrast dark.
+The `foreground`, `background`, and `highlight` fields are all optional.
+```json
+{
+    "kind": 1,
+    "foreground": "#D4D4D4",
+    "background": "#1E1E1E",
+    "highlight": "#0078D4"
+}
+```
 
 `ClientDiagramOptions` is a collection of options stored by the client that the server should consider in its diagram generation:
 ```json
@@ -290,7 +306,9 @@ In case the client should do the layout, a `requestBounds` action should be sent
 {
   "kind": "requestBounds",
   "newRoot": {
-    "properties": {},
+    "properties": {
+      "klighd.diagramBackground": { "red": 30, "green": 30, "blue": 30 }
+    },
     "revision": 1,
     "type": "graph",
     "id": "file:///path/to/your/file.kgt",
@@ -299,9 +317,10 @@ In case the client should do the layout, a `requestBounds` action should be sent
     ]
   }
 }
-```
 
-How this `KNode` should look like, see TODO: schema ref
+```
+The `klighd.diagramBackground` property optionally sets the canvas color, if the default white background is not suited for the diagram's color theme.
+How this `KNode` should look like, see [KGraph Schema](https://github.com/kieler/klighd-vscode/blob/main/schema/klighd/SKGraphSchema.json)
 
 ### `setModel` action
 If instead the server should perform the layout, a `setModel` action should be sent:
@@ -423,6 +442,22 @@ This is then responded by the server with this message:
 This message contains the requested element and its immediate children, but nothing further of the graph.
 The client will integrate this into the current diagram.
 After this, the client will request diagram pieces for all new graph IDs, expecting an answer, incrementally building up the diagram.
+
+### `changeClientColorPreferences` action
+If the client changes its color theme, this message is sent to the server.
+The server is then expected to regenerate the current diagram with this new theme and send it back to the client.
+```json
+{
+  "kind": "changeClientColorPreferences",
+  "clientColorPreferences": {
+    "kind": 1,
+    "foreground": "#d4d4d4",
+    "background": "#1e1e1e",
+    "highlight": "#007fd4"
+  }
+}
+
+```
 
 ### `general/sendMessage` message
 If the server wants to notify something, that will be shown in the KLighD VS Code extension, it can be sent via this message.
