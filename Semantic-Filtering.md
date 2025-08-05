@@ -6,11 +6,11 @@ A graph element can contain a list of `SemanticFilterRule`s. Depending on the in
 
 ## Expression Language
 
-The expression language used to define semantic filtering rules supports both boolean and numeric evaluation. **Version 3** introduces:
-
-- First-order logic-style **quantifiers**
-- **List comprehensions**
-- **Scoped variables**
+The expression language used to define semantic filtering rules supports
+- boolean and numeric evaluation
+- First-order logic-style quantifiers
+- List comprehensions
+- Scoped variables
 
 This provides much greater expressive power.
 
@@ -50,6 +50,8 @@ $[x:list | <condition on x>]   // count
 #[x:list | <condition on x>]   // true if list contains at least one element (same as exists)
 ```
 
+The variable `this` is always available and refers to the outermost scope, i.e., the element the filter is being applied to. 
+
 ### Available scopes
 
 | Scope      | Meaning                                |
@@ -77,10 +79,10 @@ You may nest comprehensions and use outer variables in inner scopes.
 - `forall[x:children | $priority >= 3]`  
   → All children have a `priority` tag with value ≥ 3
 
-- `#[x:adjacents | x = x] > 0`  
+- `$[x:adjacents | x = this] > 0`  
   → Element has at least one self-loop
 
-- `exists[x:adjacents | x = x]`  
+- `exists[x:adjacents | x = this]`  
   → Same as above; a self-loop exists
 
 ## Reserved Tags
