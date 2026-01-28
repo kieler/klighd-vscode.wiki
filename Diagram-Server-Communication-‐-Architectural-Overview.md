@@ -459,20 +459,6 @@ The server is then expected to regenerate the current diagram with this new them
 
 ```
 
-### `general/sendMessage` message
-If the server wants to notify something, that will be shown in the KLighD VS Code extension, it can be sent via this message.
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "general/sendMessage",
-  "params": [
-    "java.lang.Exception: uh oh, an exception!\n\u0026nbsp;\u0026nbsp;\u0026nbsp;\u0026nbsp;at de.cau.cs.kieler.sccharts.ui.synthesis.SCChartsSynthesis.transform(SCChartsSynthesis.java:472)\n",
-    "error"
-  ]
-}
-```
-`type` is one of "info", "warn", and "error".
-
 TODO: `general/replaceContentInFile`
 TODO: all the interactive messages/actions
 TODO: all the structure-based editing messages (not yet on main)
